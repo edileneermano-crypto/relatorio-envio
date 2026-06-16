@@ -5,41 +5,37 @@ from datetime import datetime
 
 PLANILHA = "Relatorios Empresa"
 
+st.set_page_config(
+    page_title="Envio de Relatório",
+    layout="centered"
+)
+
 escopos = [
-"https://www.googleapis.com/auth/spreadsheets",
-"https://www.googleapis.com/auth/drive"
+    "https://www.googleapis.com/auth/spreadsheets",
+    "https://www.googleapis.com/auth/drive"
 ]
 
-credenciais = Credentials.from_service_account_file(
-"credenciais.json",
-scopes=escopos
+credenciais = Credentials.from_service_account_info(
+    dict(st.secrets),
+    scopes=escopos
 )
 
 cliente = gspread.authorize(
-credenciais
+    credenciais
 )
 
 planilha = cliente.open(
-PLANILHA
+    PLANILHA
 ).sheet1
 
-st.set_page_config(
-page_title="Sistema de Relatórios",
-layout="centered"
-)
-
-st.title(
-"Sistema de Relatório"
-)
+st.title("Envio de Relatório")
 
 with st.form("relatorio"):
 
-    nome = st.text_input(
-        "Responsável"
-    )
+    nome = st.text_input("Responsável")
 
     atividades = st.text_area(
-        "Atividades"
+        "Atividades realizadas"
     )
 
     pendencias = st.text_area(
@@ -58,13 +54,9 @@ if enviar:
 
     planilha.append_row([
 
-        datetime.now().strftime(
-            "%d/%m/%Y"
-        ),
+        datetime.now().strftime("%d/%m/%Y"),
 
-        datetime.now().strftime(
-            "%H:%M"
-        ),
+        datetime.now().strftime("%H:%M"),
 
         nome,
 
@@ -77,7 +69,7 @@ if enviar:
     ])
 
     st.success(
-        "Relatório enviado."
+        "Relatório enviado com sucesso."
     )
 
     st.balloons()
